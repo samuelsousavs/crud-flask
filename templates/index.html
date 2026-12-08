@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SpiderFlow</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <div class="card-form">
+    <form class="card-form" action="/enviar" method="POST">
         <h1>Formulario de Inscrição</h1>
         <div class="div-inputs">
 
@@ -27,6 +27,6 @@
             </div>
         </div>
         <input type="submit" value="Enviar Dados" name="btn_enviar" class="btn-enviar">
-    </div>
+    </form>
 </body>
 </html>
