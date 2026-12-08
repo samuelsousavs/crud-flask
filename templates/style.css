@@ -1,0 +1,68 @@
+@font-face {
+    font-family: "FonteGTA";
+    src: url(fonts/Pricedown\ Bl.otf) format("opentype");
+}
+
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    transition: ease 0.3s;
+}
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: black;
+}
+
+.card-form {
+    h1 {
+        font-family: "FonteGTA";
+        color: white;
+    }
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background-color: #0000CD;
+    padding: 2rem;
+    border-radius: 1rem;
+    .div-inputs {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .input-fields {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        input {
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: none;
+        }
+        input:focus {
+            outline: none;
+        }
+        label {
+            font-family: "FonteGTA";
+            color: white;
+            font-size: 24px;
+        }
+    }
+    .btn-enviar {
+        padding: 1rem;
+        border-radius: 0.5rem;
+        border: 1px solid white;
+        cursor: pointer;
+    }
+    .btn-enviar:hover {
+        background-color: #0a0a7c;
+        border: 1px solid black;
+        color: white;
+    }
+}
+
