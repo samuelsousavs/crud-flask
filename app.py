@@ -2,24 +2,28 @@ from flask import Flask, render_template, request, redirect, url_for
 import json 
 import os  
 
-# app = Flask(__name__)
+app = Flask(__name__)
 
-# @app.route("/")
-# def index():
-#     return render_template("index.html")
-
-# @app.route("/enviar", methods=["POST"])
-# def enviar():
-#     nome = request.form.get("nome")
-#     telefone = request.form.get("telefone")
-#     email = request.form.get("email")
-
-#     if nome == "" or telefone == "" or email == "": 
-#         return "Digite alguma coisa"
-#     else: 
-#         return redirect(url_for("index"))
-      
 arq = "dados.json"
+
+@app.route("/")
+def index():
+    return render_template("index.html")
+
+@app.route("/enviar", methods=["POST"])
+def enviar():
+    nome = request.form.get("nome")
+    telefone = request.form.get("telefone")
+    email = request.form.get("email")
+
+    if nome == "" or telefone == "" or email == "": 
+        return "Digite alguma coisa"
+    
+    clientes = carregar_dados()
+    clientes.append({"nome": nome, "telefone": telefone, "email": email})
+    salvar_dados(clientes)
+
+    return redirect(url_for("index"))
 
 def salvar_dados(lista): 
     with open(arq, "w", encoding="utf-8") as arquivo:
@@ -34,6 +38,4 @@ def carregar_dados():
     except json.JSONDecodeError: 
         return []
 
-salvar_dados([{"nome": "Samuel"}])
-print(carregar_dados())
-# app.run(debug=True) 
+app.run(debug=True) 
