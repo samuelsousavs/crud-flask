@@ -1,76 +1,143 @@
-@font-face {
-    font-family: "FonteGTA";
-    src: url(fonts/Pricedown\ Bl.otf) format("opentype");
-}
+* { box-sizing: border-box; }
 
-* {
-    box-sizing: border-box;
-    padding: 0;
-    margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
-    transition: ease 0.3s;
-}
 :root {
-    --azul: #0000cd;
-    --azul-escuro: #0a0a7c;
-    --azul-neon: #3d5afe;
-    --branco: #ffffff;
-    --preto: #000000;
+    --azul: #314cde;
+    --texto: #111c38;
+    --secundario: #54617c;
 }
 
 body {
-    height: 100vh;
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 24px 14px;
+    color: var(--texto);
+    font: 1rem/1.5 "Segoe UI", system-ui, sans-serif;
+    background: radial-gradient(ellipse at top, #dbe4ff, transparent 72%), #f2f5fc;
+}
+
+main {
+    width: min(100%, 480px);
+    min-width: 0;
+    overflow: hidden;
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 22px 65px #172f7f1c, 0 3px 10px #172f7f0a;
+}
+
+header, button {
     display: flex;
-    justify-content: center;
     align-items: center;
-    background: linear-gradient(145deg, var(--azul) 0%, var(--azul-escuro) 100%);
+    justify-content: center;
+    gap: 10px;
+    color: white;
 }
 
-.card-form {
-    h1 {
-        font-family: "FonteGTA";
-        color: white;
-    }
-
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    background-color: #0000CD;
-    padding: 2rem;
-    border-radius: 1rem;
-    .div-inputs {
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-    }
-    .input-fields {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        input {
-            padding: 1rem;
-            border-radius: 0.5rem;
-            border: none;
-        }
-        input:focus {
-            outline: none;
-        }
-        label {
-            font-family: "FonteGTA";
-            color: white;
-            font-size: 24px;
-        }
-    }
-    .btn-enviar {
-        padding: 1rem;
-        border-radius: 0.5rem;
-        border: 1px solid white;
-        cursor: pointer;
-    }
-    .btn-enviar:hover {
-        background-color: #0a0a7c;
-        border: 1px solid black;
-        color: white;
-    }
+header {
+    position: relative;
+    min-height: clamp(84px, 14vh, 116px);
+    background: linear-gradient(115deg, #1927a4, #344fe9 55%, #5057ed);
+    font-size: 1.65rem;
+    font-weight: 700;
+    letter-spacing: -.045em;
 }
 
+.ondas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: #b5deff;
+    opacity: .44;
+}
+
+.marca { width: 36px; }
+
+form { padding: clamp(20px, 6vw, 40px); }
+
+h1 {
+    margin: 0;
+    font-size: clamp(1.45rem, 6vw, 1.9rem);
+    letter-spacing: -.04em;
+    line-height: 1.2;
+}
+
+p {
+    margin: 8px 0 26px;
+    color: var(--secundario);
+    font-size: .94rem;
+}
+
+label {
+    display: block;
+    margin: 18px 0 7px;
+    font-size: .93rem;
+    font-weight: 600;
+}
+
+.campo { position: relative; }
+
+form svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.campo svg {
+    position: absolute;
+    left: 15px;
+    top: calc(50% - 10px);
+    color: #697795;
+    pointer-events: none;
+}
+
+input, button {
+    width: 100%;
+    font: inherit;
+    border-radius: 11px;
+    min-height: 52px;
+}
+
+input {
+    padding: 12px 10px 12px 46px;
+    border: 1px solid #b6c1d7;
+    color: inherit;
+}
+
+input::placeholder { color: #64718b; }
+.campo:focus-within svg { color: var(--azul); }
+
+input:focus {
+    outline: 2px solid var(--azul);
+    outline-offset: -2px;
+    box-shadow: 0 0 0 4px #314cde1a;
+}
+
+input:user-invalid { border-color: #b42338; }
+
+button {
+    margin-top: 28px;
+    padding: 12px;
+    background: var(--azul);
+    box-shadow: 0 5px 12px #314cde30;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover { background: #233ac1; }
+button:active { background: #162995; }
+button:focus-visible { outline: 3px solid var(--texto); outline-offset: 4px; }
+
+@media (max-width: 380px) {
+    .campo svg { display: none; }
+    input { padding-left: 12px; }
+    main { border-radius: 16px; }
+}
